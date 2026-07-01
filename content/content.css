@@ -1,0 +1,175 @@
+/* Floating Action Button (FAB) styles */
+#lensocr-fab-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999999;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  user-select: none;
+  pointer-events: auto;
+}
+
+.lensocr-fab {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.85); /* Slate 900 */
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(6, 182, 212, 0.4); /* Cyan 500 */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 15px rgba(6, 182, 212, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.lensocr-fab:active {
+  cursor: grabbing;
+}
+
+.lensocr-fab:hover {
+  transform: scale(1.08);
+  border-color: rgba(6, 182, 212, 0.8);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4), 0 0 25px rgba(6, 182, 212, 0.4);
+}
+
+.lensocr-fab svg {
+  width: 26px;
+  height: 26px;
+  stroke: #22d3ee; /* Cyan 400 */
+  transition: transform 0.3s ease;
+}
+
+.lensocr-fab.active svg {
+  transform: rotate(135deg);
+  stroke: #ef4444; /* Red 500 */
+}
+
+.lensocr-fab.active {
+  border-color: rgba(239, 68, 68, 0.4);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 15px rgba(239, 68, 68, 0.2);
+}
+
+/* FAB Menu */
+.lensocr-menu {
+  position: absolute;
+  bottom: 70px;
+  right: 0;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(15px) scale(0.9);
+  pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+  min-width: 175px;
+}
+
+.lensocr-menu.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.lensocr-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: #e2e8f0; /* Slate 200 */
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  background: transparent;
+  text-align: left;
+  width: 100%;
+}
+
+.lensocr-menu-item:hover {
+  background: rgba(6, 182, 212, 0.15);
+  color: #22d3ee; /* Cyan 400 */
+}
+
+.lensocr-menu-item svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+}
+
+.lensocr-menu-item.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Crop Selection Overlay */
+#lensocr-crop-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999999;
+  background: rgba(0, 0, 0, 0.4);
+  cursor: crosshair;
+  display: none;
+}
+
+.lensocr-crop-box {
+  position: absolute;
+  border: 2px dashed #22d3ee;
+  background: rgba(34, 211, 238, 0.05);
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.65); /* Dimming outside box */
+  pointer-events: none;
+}
+
+.lensocr-crop-info {
+  position: absolute;
+  top: -30px;
+  left: 0;
+  background: #22d3ee;
+  color: #0f172a;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+/* Helper Tooltip on Overlay */
+.lensocr-overlay-hint {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  color: #e2e8f0;
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  backdrop-filter: blur(4px);
+}
+
+.lensocr-overlay-hint span {
+  color: #22d3ee;
+  font-weight: 700;
+}
